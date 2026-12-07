@@ -1,3 +1,4 @@
+from importlib.util import find_spec
 from pathlib import Path
 
 import django_stubs_ext
@@ -25,18 +26,11 @@ INSTALLED_APPS = [
 
 # Conditionally add django_tasks apps when the third-party package is installed.
 # Django 6.0+ has native django.tasks which doesn't need INSTALLED_APPS entries.
-try:
-    import django_tasks
-
+# find_spec, not import: importing django_tasks here pulls it into an import cycle with Django that breaks mypy.
+if find_spec("django_tasks") is not None:
     INSTALLED_APPS.insert(-2, "django_tasks")
-    try:
-        import django_tasks.backends.database
-
+    if find_spec("django_tasks.backends.database") is not None:
         INSTALLED_APPS.insert(-2, "django_tasks.backends.database")
-    except ImportError:
-        pass
-except ImportError:
-    pass
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -77,11 +71,9 @@ DATABASES = {
 }
 
 # Detect the correct DummyBackend path
-try:
-    import django_tasks.backends.dummy  # noqa: F401
-
+if find_spec("django_tasks") is not None:
     _dummy_backend = "django_tasks.backends.dummy.DummyBackend"
-except ImportError:
+else:
     _dummy_backend = "django.tasks.backends.dummy.DummyBackend"
 
 TASKS = {
