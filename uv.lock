@@ -271,8 +271,8 @@ dev = [
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.10" },
     { name = "pymdown-extensions", specifier = ">=14.0,<15" },
     { name = "ruff", specifier = ">=0.17.8" },
-    { name = "tox", specifier = ">=4.69.1" },
-    { name = "tox-uv", specifier = ">=1.39.3" },
+    { name = "tox", specifier = ">=4.70.0" },
+    { name = "tox-uv", specifier = ">=1.40.0" },
     { name = "zensical", specifier = ">=0.1.7,<0.1.8" },
 ]
 
